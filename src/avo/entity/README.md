@@ -50,7 +50,7 @@ A Creature is a type of Entity which has the agency to perform actions.
   - Special interaction: Damage
     - When a creature receives a new Damage Effect...
       - ...if an existing Damage Effect already exists on a Creature, just add the value of the new Effect to the old Effect. Otherwise, add the new Damage Effect to the Creature's list of Effects.
-      - ...if the total amount of Damage _exceeds_ STR, then the Creature's state transitions to Defeated. (Start playing the "KO animation", but Creature is considered Defeated even before they hit the ground.)
+      - ...if the total amount of Damage _exceeds_ STR, then the Creature's state transitions to KO. (Start playing the "KO animation", but Creature is considered KO even before they hit the ground.)
       - ...if the total amount of Damage is _equal to or below_ STR, apply the MercyInvincibility Effect for 1s.
   - Design notes:
     - Strength was formerly called Health. Difference here is how damage is modeled: previously, damage reduced Health, and Health regenerated. Now, damage is an effect that "builds up" and eventually decays. Same thing, opposite direction.
@@ -96,12 +96,12 @@ A Creature is a type of Entity which has the agency to perform actions.
 - A Creature can be in one of a few states:
   - "Active" means the Creature is alive, awake, and able to perform actions.
   - "Inactive" means the Creature is alive, but can't perform actions. (e.g. sleeping)
-  - "Defeated" means the Creature has 0 Health and can't perform actions.
-    - Usually, when the Player's Hero Creature is defeated, it's a game over.
-    - Some defeated Creatures stay in the game world, while other defeated creatures are cleaned up.
+  - "KO" (aka Knocked Out) means the Creature has 0 Health and can't perform actions.
+    - Usually, when the Player's Hero Creature is knocked out, it's a game over.
+    - Some knocked out Creatures stay in the game world, while other knocked out creatures are cleaned up.
   - Design Notes:
-    - The term "Destroyed" would imply the Creature is/has been removed from the game, so we'll avoid using that term. 
-    - We're also specifically avoiding the word "Killed" or "Dead".
+    - The term "Destroyed" would imply the Creature is/has been removed from the game, so we'll avoid using that term. We're also specifically avoiding the word "Killed" or "Dead".
+    - We tried using "Defeated" but went back to KO as that felt more evocative.
 
 - A Creature can perform the following actions:
   - Move (walk, run, fly)
